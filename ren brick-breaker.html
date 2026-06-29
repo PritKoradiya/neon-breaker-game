@@ -17,7 +17,7 @@
     align-items: center;
     height: 100vh;
     font-family: 'Orbitron', sans-serif;
-    cursor: none;
+    cursor: default;
   }
 
   #gameWrapper {
@@ -86,7 +86,7 @@
     border-top: 1px solid rgba(0,255,255,0.05);
     border-radius: 0 0 12px 12px;
     background: #0d0d14;
-    cursor: none;
+    cursor: default;
   }
 
   #overlay {
@@ -285,7 +285,7 @@ function sfxVictory() {
 
 // --- GAME STATE ---
 let gameState = 'start'; // start, playing, paused, gameover, victory
-let score = 0, lives = 3, level = 1, combo = 0;
+let score = 0, lives = 5, level = 1, combo = 0;
 let mouseX = W / 2;
 let ballLaunched = false;
 
@@ -741,10 +741,12 @@ function endGame(won) {
 
 function startGame() {
   score = 0;
-  lives = 3;
+  lives = 5;
   level = 1;
   combo = 0;
   particles.length = 0;
+  startScreen.style.display = '';
+  endScreen.style.display = 'none';
   createBricks();
   resetBall();
   updateHUD();
@@ -780,6 +782,11 @@ startBtns.forEach(btn => btn.addEventListener('click', () => {
   ensureAudio();
   startGame();
 }));
+
+document.getElementById('playAgainBtn').addEventListener('click', () => {
+  ensureAudio();
+  startGame();
+});
 
 // --- MAIN LOOP ---
 function gameLoop() {
